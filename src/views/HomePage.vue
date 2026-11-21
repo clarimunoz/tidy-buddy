@@ -1,5 +1,129 @@
+<script setup>
+import { ref } from 'vue'
+
+const email = ref('')
+const password = ref('')
+const isSigningUp = ref(false)
+const firstName = ref('')
+const lastName = ref('')
+const confirmPassword = ref('')
+</script>
+
 <template>
-  <main class="flex flex-1 items-center justify-center">
-    <h1 class="text-6xl font-thin text-slate-800">Hello There ✋</h1>
+  <main class="flex min-h-dvh flex-col px-4 pt-6 pb-40">
+    <header class="mt-8 flex flex-col items-center gap-4 text-center">
+      <h1 class="font-['bree-serif-regular'] text-5xl font-semibold text-emerald-950">
+        Tidy Buddy
+      </h1>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="5em"
+        height="5em"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M0 0h24v24H0z"
+          fill="none"
+        />
+        <g
+          fill="none"
+          class="stroke-emerald-950"
+          stroke-width="1.5"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="m21 3l-8 8.5m-3.554-.415c-2.48.952-4.463.789-6.446.003c.5 6.443 3.504 8.92 7.509 9.912c0 0 3.017-2.134 3.452-7.193c.047-.548.07-.821-.043-1.13c-.114-.309-.338-.53-.785-.973c-.736-.728-1.103-1.092-1.54-1.184c-.437-.09-1.007.128-2.147.565"
+          />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4.5 16.446S7 16.93 9.5 15"
+          />
+          <path d="M8.5 7.25a1.25 1.25 0 1 1-2.5 0a1.25 1.25 0 0 1 2.5 0Z" />
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M11.125 4H11m.25 0a.25.25 0 1 1-.5 0a.25.25 0 0 1 .5 0"
+          />
+        </g>
+      </svg>
+    </header>
+    <div
+      v-if="!isSigningUp"
+      class="flex flex-1 flex-col"
+    >
+      <form class="mt-20 flex flex-col gap-4">
+        <p class="font-sans text-xl font-medium text-emerald-950">Log into account</p>
+        <input
+          v-model="email"
+          class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2"
+        />
+        <input
+          v-model="password"
+          class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2"
+        />
+        <button
+          class="rounded-2xl border border-amber-600 bg-amber-500 px-1 py-1 font-sans text-lg font-medium text-emerald-950"
+        >
+          Login
+        </button>
+      </form>
+
+      <footer class="mt-auto flex flex-col gap-3">
+        <button
+          type="button"
+          class="rounded-2xl border border-emerald-950 px-1 py-1 font-sans text-lg font-medium text-emerald-950"
+          @click="isSigningUp = true"
+        >
+          Create an account
+        </button>
+      </footer>
+    </div>
+
+    <form
+      v-else
+      class="mt-20 flex flex-col gap-4"
+    >
+      <p class="font-sans text-xl font-medium text-emerald-950">Create an account</p>
+      <input
+        v-model="firstName"
+        placeholder="First Name"
+        class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2 font-sans"
+      />
+      <input
+        v-model="lastName"
+        placeholder="Last Name"
+        class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2 font-sans"
+      />
+      <input
+        v-model="email"
+        placeholder="Email"
+        class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2 font-sans"
+      />
+      <input
+        v-model="password"
+        placeholder="Password"
+        class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2 font-sans"
+      />
+      <input
+        v-model="confirmPassword"
+        placeholder="Confirm Password"
+        class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2 font-sans"
+      />
+      <button
+        type="button"
+        class="rounded-2xl border border-amber-600 bg-amber-500 px-1 py-1 font-sans text-lg font-medium text-emerald-950"
+      >
+        Create account
+      </button>
+      <button
+        type="button"
+        class="rounded-2xl border border-emerald-950 px-1 py-1 font-sans text-lg font-medium text-emerald-950"
+        @click="isSigningUp = false"
+      >
+        Already have an account? Log in
+      </button>
+    </form>
   </main>
 </template>
