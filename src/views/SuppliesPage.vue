@@ -1,0 +1,77 @@
+<script setup>
+import { computed } from 'vue'
+import { useRouter } from 'vue-router'
+import { rooms } from '@/data/rooms.js'
+import { useRoomSelection } from '@/composables/useRoomSelection'
+
+const { selectedRooms } = useRoomSelection()
+const router = useRouter()
+
+const selectedRoomDetails = computed(() =>
+  rooms.filter((room) => selectedRooms.value.includes(room.id)),
+)
+</script>
+
+<template>
+  <main class="flex min-h-dvh flex-col px-2 pt-4 pb-25">
+    <header>
+      <h1
+        class="mt-3 flex flex-col items-center gap-4 text-center font-['bree-serif-regular'] text-3xl font-medium text-emerald-950"
+      >
+        Supplies & Time
+      </h1>
+    </header>
+    <section class="mt-8 grid grid-cols-2 rounded-xl border-2 border-emerald-950 p-4">
+      <div class="px-2">
+        <h2 class="font-sans font-medium text-emerald-950">Total planned</h2>
+        <p class="mt-2 font-['bree-serif-regular'] text-2xl text-emerald-950">1 hr 15 min</p>
+      </div>
+
+      <div class="border-l border-emerald-950 pl-3">
+        <h2 class="font-sans font-medium text-emerald-950">Time remaining</h2>
+        <p class="mt-2 font-['bree-serif-regular'] text-2xl text-emerald-950">1 hr 15 min</p>
+      </div>
+    </section>
+
+    <section class="mt-6 flex flex-col gap-6">
+      <section
+        v-for="room in selectedRoomDetails"
+        :key="room.id"
+        class="flex gap-3 rounded-xl border-2 border-emerald-950 p-3"
+      >
+        <img
+          :src="room.image"
+          :alt="`${room.name} illustration`"
+          class="w-1/3 object-contain"
+        />
+
+        <div class="border-l border-emerald-950 pl-3">
+          <h2 class="text-xl font-bold text-emerald-950">{{ room.name }}</h2>
+          <p class="mt-1 text-emerald-950">
+            Estimated time: {{ room.estimatedMinutes ?? '-' }} min
+          </p>
+
+          <ul class="list-disc pl-5">
+            <li
+              v-for="supplies in room.supplies || []"
+              :key="supplies"
+            >
+              {{ supplies }}
+            </li>
+          </ul>
+          <button class="mt-3 rounded-full bg-orange-400 px-8 py-2 text-emerald-950">Start</button>
+        </div>
+      </section>
+    </section>
+
+    <footer class="mt-auto pt-6">
+      <button
+        type="button"
+        class="w-full rounded-xl border-2 border-emerald-950 py-3 text-emerald-950"
+        @click="router.push('/chooserooms')"
+      >
+        Back
+      </button>
+    </footer>
+  </main>
+</template>

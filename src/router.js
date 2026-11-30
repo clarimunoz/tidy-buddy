@@ -14,6 +14,11 @@ const routes = [
     component: () => import('@/views/ChooseRoomsPage.vue'),
   },
   {
+    path: '/supplies',
+    name: 'suppliess',
+    component: () => import('@/views/SuppliesPage.vue'),
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/',
   },
