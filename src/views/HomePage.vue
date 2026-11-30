@@ -1,5 +1,8 @@
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
 
 const email = ref('')
 const password = ref('')
@@ -7,6 +10,10 @@ const isSigningUp = ref(false)
 const firstName = ref('')
 const lastName = ref('')
 const confirmPassword = ref('')
+
+function login() {
+  router.push('/chooserooms')
+}
 </script>
 
 <template>
@@ -53,7 +60,10 @@ const confirmPassword = ref('')
       v-if="!isSigningUp"
       class="flex flex-1 flex-col"
     >
-      <form class="mt-20 flex flex-col gap-4">
+      <form
+        class="mt-20 flex flex-col gap-4"
+        @submit.prevent="login"
+      >
         <p class="font-sans text-xl font-medium text-emerald-950">Log into account</p>
         <input
           v-model="email"
@@ -64,6 +74,7 @@ const confirmPassword = ref('')
           class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2"
         />
         <button
+          type="submit"
           class="rounded-2xl border border-amber-600 bg-amber-500 px-1 py-1 font-sans text-lg font-medium text-emerald-950"
         >
           Login
