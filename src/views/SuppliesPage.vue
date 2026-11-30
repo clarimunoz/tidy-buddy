@@ -10,6 +10,21 @@ const router = useRouter()
 const selectedRoomDetails = computed(() =>
   rooms.filter((room) => selectedRooms.value.includes(room.id)),
 )
+
+const totalTime = computed(() =>
+  selectedRoomDetails.value.reduce((total, room) => total + (room.estimatedMinutes ?? 0), 0),
+)
+
+const timeRemaining = computed(() => totalTime.value)
+
+function formatTime(totalMinutes) {
+  const hours = Math.floor(totalMinutes / 60)
+  const minutes = totalMinutes % 60
+
+  if (hours && minutes) return `${hours} hr ${minutes} min`
+  if (hours) return `${hours} hr`
+  return `${minutes} min`
+}
 </script>
 
 <template>
@@ -24,12 +39,16 @@ const selectedRoomDetails = computed(() =>
     <section class="mt-8 grid grid-cols-2 rounded-xl border-2 border-emerald-950 p-4">
       <div class="px-2">
         <h2 class="font-sans font-medium text-emerald-950">Total planned</h2>
-        <p class="mt-2 font-['bree-serif-regular'] text-2xl text-emerald-950">1 hr 15 min</p>
+        <p class="mt-2 font-['bree-serif-regular'] text-2xl text-emerald-950">
+          {{ formatTime(totalTime) }}
+        </p>
       </div>
 
       <div class="border-l border-emerald-950 pl-3">
         <h2 class="font-sans font-medium text-emerald-950">Time remaining</h2>
-        <p class="mt-2 font-['bree-serif-regular'] text-2xl text-emerald-950">1 hr 15 min</p>
+        <p class="mt-2 font-['bree-serif-regular'] text-2xl text-emerald-950">
+          {{ formatTime(timeRemaining) }}
+        </p>
       </div>
     </section>
 
