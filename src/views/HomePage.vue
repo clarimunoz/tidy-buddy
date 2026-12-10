@@ -17,7 +17,7 @@ function login() {
 </script>
 
 <template>
-  <main class="flex min-h-dvh flex-col px-4 pt-6 pb-40">
+  <main class="flex min-h-dvh flex-col px-6 pt-6 pb-10">
     <header class="mt-8 flex flex-col items-center gap-4 text-center">
       <h1 class="font-['bree-serif-regular'] text-5xl font-semibold text-emerald-950">
         Tidy Buddy
@@ -58,20 +58,26 @@ function login() {
     </header>
     <div
       v-if="!isSigningUp"
-      class="flex flex-1 flex-col"
+      class="flex flex-1 flex-col items-center"
     >
       <form
-        class="mt-20 flex flex-col gap-4"
+        class="mt-10 flex w-full max-w-md flex-col gap-4"
         @submit.prevent="login"
       >
         <p class="font-sans text-xl font-medium text-emerald-950">Log into account</p>
         <input
           v-model="email"
-          class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2"
+          type="email"
+          placeholder="Email"
+          autocomplete="email"
+          class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2 font-sans"
         />
         <input
           v-model="password"
-          class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          class="w-full rounded-md border border-emerald-950 bg-white px-4 py-2 font-sans"
         />
         <button
           type="submit"
@@ -81,7 +87,7 @@ function login() {
         </button>
       </form>
 
-      <footer class="mt-auto flex flex-col gap-3">
+      <footer class="mt-4 flex w-full max-w-md flex-col gap-3">
         <button
           type="button"
           class="rounded-2xl border border-emerald-950 px-1 py-1 font-sans text-lg font-medium text-emerald-950"
@@ -94,7 +100,7 @@ function login() {
 
     <form
       v-else
-      class="mt-20 flex flex-col gap-4"
+      class="mx-auto mt-10 flex w-full max-w-md flex-col gap-4"
     >
       <p class="font-sans text-xl font-medium text-emerald-950">Create an account</p>
       <input
