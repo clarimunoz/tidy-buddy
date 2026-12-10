@@ -15,8 +15,13 @@ const routes = [
   },
   {
     path: '/supplies',
-    name: 'suppliess',
+    name: 'supplies',
     component: () => import('@/views/SuppliesPage.vue'),
+  },
+  {
+    path: '/rooms/:roomId',
+    name: 'rooms',
+    component: () => import('@/views/RoomsPage.vue'),
   },
   {
     path: '/:pathMatch(.*)*',
