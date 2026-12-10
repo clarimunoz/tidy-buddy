@@ -10,6 +10,10 @@ function toggleRoom(roomId) {
   }
 }
 
+function reset() {
+  selectedRooms.value = []
+}
+
 export function useRoomSelection() {
-  return { selectedRooms, toggleRoom }
+  return { selectedRooms, toggleRoom, reset }
 }

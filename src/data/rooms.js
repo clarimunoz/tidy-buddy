@@ -14,9 +14,6 @@ export const rooms = [
       'Mop and floor cleaner suitable for the floor',
       'Trash bag',
     ],
-    safetyNotes: [
-      'Use a cleaner labeled safe for food-prep surfaces. Rinse surfaces if its label directs you to.',
-    ],
     tasks: [
       {
         id: 'kitchen-clear-food-and-trash',
@@ -144,9 +141,6 @@ export const rooms = [
       'Broom or vacuum',
       'Mop and floor cleaner suitable for the floor',
       'Trash bag',
-    ],
-    safetyNotes: [
-      'Ventilate the room and follow product labels. Never mix bathroom cleaners or use the toilet cloth on other surfaces.',
     ],
     tasks: [
       {

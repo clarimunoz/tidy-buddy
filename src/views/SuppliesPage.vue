@@ -3,6 +3,9 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { rooms } from '@/data/rooms.js'
 import { useRoomSelection } from '@/composables/useRoomSelection'
+import { useRoomProgress } from '@/composables/useRoomProgress'
+
+const { isTaskComplete, isRoomFinished } = useRoomProgress()
 
 const { selectedRooms } = useRoomSelection()
 const router = useRouter()
@@ -15,7 +18,22 @@ const totalTime = computed(() =>
   selectedRoomDetails.value.reduce((total, room) => total + (room.estimatedMinutes ?? 0), 0),
 )
 
-const timeRemaining = computed(() => totalTime.value)
+const timeRemaining = computed(() =>
+  selectedRoomDetails.value.reduce(
+    (total, room) =>
+      total +
+      (room.tasks ?? []).reduce(
+        (roomRemaining, task) =>
+          roomRemaining + (isTaskComplete(task.id) ? 0 : (task.estimatedMinutes ?? 0)),
+        0,
+      ),
+    0,
+  ),
+)
+
+function continueToRooms(roomId) {
+  router.push({ name: 'rooms', params: { roomId } })
+}
 
 function formatTime(totalMinutes) {
   const hours = Math.floor(totalMinutes / 60)
@@ -28,7 +46,7 @@ function formatTime(totalMinutes) {
 </script>
 
 <template>
-  <main class="flex min-h-dvh flex-col px-2 pt-4 pb-25">
+  <main class="mx-auto flex min-h-dvh w-full flex-col px-6 pt-6 pb-25 md:max-w-6xl">
     <header>
       <h1
         class="mt-3 flex flex-col items-center gap-4 text-center font-['bree-serif-regular'] text-3xl font-medium text-emerald-950"
@@ -52,11 +70,12 @@ function formatTime(totalMinutes) {
       </div>
     </section>
 
-    <section class="mt-6 flex flex-col gap-6">
+    <section class="mt-6 flex flex-col gap-6 md:grid md:grid-cols-2 md:items-stretch">
       <section
         v-for="room in selectedRoomDetails"
         :key="room.id"
-        class="flex gap-3 rounded-xl border-2 border-emerald-950 p-3"
+        class="flex h-full gap-3 rounded-xl border-2 border-emerald-950 p-3"
+        :class="{ 'opacity-50 grayscale': isRoomFinished(room.id) }"
       >
         <img
           :src="room.image"
@@ -64,13 +83,13 @@ function formatTime(totalMinutes) {
           class="w-1/3 object-contain"
         />
 
-        <div class="border-l border-emerald-950 pl-3">
+        <div class="flex min-w-0 flex-1 flex-col border-l border-emerald-950 pl-3">
           <h2 class="text-xl font-bold text-emerald-950">{{ room.name }}</h2>
-          <p class="mt-1 text-emerald-950">
+          <p class="mt-1 font-sans text-emerald-950">
             Estimated time: {{ room.estimatedMinutes ?? '-' }} min
           </p>
 
-          <ul class="list-disc pl-5">
+          <ul class="list-disc pl-5 font-sans">
             <li
               v-for="supplies in room.supplies || []"
               :key="supplies"
@@ -78,7 +97,14 @@ function formatTime(totalMinutes) {
               {{ supplies }}
             </li>
           </ul>
-          <button class="mt-3 rounded-full bg-orange-400 px-8 py-2 text-emerald-950">Start</button>
+          <button
+            type="button"
+            class="mt-3 mt-auto rounded-full bg-orange-400 px-8 py-2 text-emerald-950"
+            :disabled="isRoomFinished(room.id)"
+            @click="continueToRooms(room.id)"
+          >
+            {{ isRoomFinished(room.id) ? 'Finished' : 'Start' }}
+          </button>
         </div>
       </section>
     </section>
