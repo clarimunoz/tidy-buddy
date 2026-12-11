@@ -1,9 +1,11 @@
 <script setup>
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { apiRequest } from '@/lib/api'
 
 const router = useRouter()
 
+const isSubmitting = ref(false)
 const email = ref('')
 const password = ref('')
 const isSigningUp = ref(false)
@@ -13,10 +15,29 @@ const confirmPassword = ref('')
 const formError = ref('')
 const formSuccess = ref('')
 
-function login() {
+async function login() {
   formError.value = ''
   formSuccess.value = ''
-  router.push('/chooserooms')
+  isSubmitting.value = true
+
+  try {
+    const data = await apiRequest('/auth/login', {
+      method: 'POST',
+      body: {
+        email: email.value.trim(),
+        password: password.value,
+      },
+    })
+
+    localStorage.setItem('tidyBuddyAccessToken', data.accessToken)
+    localStorage.setItem('tidyBuddyRefreshToken', data.refreshToken)
+
+    await router.push('/chooserooms')
+  } catch (error) {
+    formError.value = error.message || 'Login failed. Check your email and password.'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 function createAccount() {
@@ -97,6 +118,13 @@ function showLogin() {
       >
         <p class="font-sans text-xl font-medium text-emerald-950">Log into account</p>
         <p
+          v-if="formError"
+          class="rounded-md border border-amber-600 bg-amber-100 px-3 py-2 font-sans text-sm text-emerald-950"
+          role="alert"
+        >
+          {{ formError }}
+        </p>
+        <p
           v-if="formSuccess"
           role="status"
           class="font-sans text-emerald-950"
@@ -129,9 +157,10 @@ function showLogin() {
         />
         <button
           type="submit"
-          class="rounded-2xl border border-amber-600 bg-amber-500 px-1 py-1 font-sans text-lg font-medium text-emerald-950"
+          :disabled="isSubmitting"
+          class="rounded-2xl border border-amber-600 bg-amber-500 px-1 py-1 font-sans text-lg font-medium text-emerald-950 disabled:opacity-60"
         >
-          Login
+          {{ isSubmitting ? 'Logging in…' : 'Login' }}
         </button>
       </form>
 

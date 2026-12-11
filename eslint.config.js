@@ -23,6 +23,7 @@ export default [
     languageOptions: {
       globals: {
         fetch: 'readonly',
+        localStorage: 'readonly',
       },
     },
   },
