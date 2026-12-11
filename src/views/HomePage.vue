@@ -40,19 +40,42 @@ async function login() {
   }
 }
 
-function createAccount() {
+async function createAccount() {
   formError.value = ''
-  formSuccess.value = ''
 
   if (password.value !== confirmPassword.value) {
     formError.value = 'Passwords do not match.'
     return
   }
 
-  isSigningUp.value = false
-  password.value = ''
-  confirmPassword.value = ''
-  formSuccess.value = 'Account created. Log in to continue.'
+  isSubmitting.value = true
+
+  try {
+    await apiRequest('/auth/register', {
+      method: 'POST',
+      body: {
+        email: email.value.trim(),
+        password: password.value,
+      },
+    })
+
+    const data = await apiRequest('/auth/login', {
+      method: 'POST',
+      body: {
+        email: email.value.trim(),
+        password: password.value,
+      },
+    })
+
+    localStorage.setItem('tidyBuddyAccessToken', data.accessToken)
+    localStorage.setItem('tidyBuddyRefreshToken', data.refreshToken)
+
+    await router.push('/chooserooms')
+  } catch (error) {
+    formError.value = error.message || 'Account creation failed.'
+  } finally {
+    isSubmitting.value = false
+  }
 }
 
 function showSignup() {
