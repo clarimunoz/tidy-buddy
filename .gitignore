@@ -34,3 +34,4 @@ Thumbs.db
 .dccache
 
 .wrangler/
+.env.development
