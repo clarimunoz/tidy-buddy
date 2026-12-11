@@ -1,48 +1,49 @@
-import { ref } from 'vue'
-
-const completedTasksId = ref([])
-const finishedRoomIds = ref([])
+import { completedTaskIds, saveProgress } from './useCleaningProgress'
+import { rooms } from '@/data/rooms'
 
 function reset() {
-  completedTasksId.value = []
-  finishedRoomIds.value = []
+  completedTaskIds.value = []
 }
 
 function resetTasks(taskIds) {
   const idsToReset = new Set(taskIds)
-  completedTasksId.value = completedTasksId.value.filter((id) => !idsToReset.has(id))
+  completedTaskIds.value = completedTaskIds.value.filter((id) => !idsToReset.has(id))
+
+  saveProgress().catch((error) => {
+    console.error('Could not save task progress:', error)
+  })
 }
 
 function isTaskComplete(taskId) {
-  return completedTasksId.value.includes(taskId)
+  return completedTaskIds.value.includes(taskId)
+}
+
+function isRoomFinished(roomOrId) {
+  const room = typeof roomOrId === 'string' ? rooms.find((item) => item.id === roomOrId) : roomOrId
+
+  const tasks = room?.tasks ?? []
+  return tasks.length > 0 && tasks.every((task) => isTaskComplete(task.id))
 }
 
 function toggleTask(taskId) {
   if (isTaskComplete(taskId)) {
-    completedTasksId.value = completedTasksId.value.filter((id) => id !== taskId)
+    completedTaskIds.value = completedTaskIds.value.filter((id) => id !== taskId)
   } else {
-    completedTasksId.value = [...completedTasksId.value, taskId]
+    completedTaskIds.value = [...completedTaskIds.value, taskId]
   }
-}
 
-function isRoomFinished(roomId) {
-  return finishedRoomIds.value.includes(roomId)
-}
-
-function finishRoom(roomId, taskId) {
-  finishedRoomIds.value = [...new Set([...finishedRoomIds.value, roomId])]
-  completedTasksId.value = [...new Set([...completedTasksId.value, taskId])]
+  saveProgress().catch((error) => {
+    console.error('Could not save task progress:', error)
+  })
 }
 
 export function useRoomProgress() {
   return {
-    completedTasksId,
-    finishedRoomIds,
+    completedTasksId: completedTaskIds,
     isTaskComplete,
     toggleTask,
     reset,
     resetTasks,
     isRoomFinished,
-    finishRoom,
   }
 }

@@ -24,6 +24,7 @@ export default [
       globals: {
         fetch: 'readonly',
         localStorage: 'readonly',
+        console: 'readonly',
       },
     },
   },

@@ -1,19 +1,25 @@
-import { ref } from 'vue'
-
-const selectedRooms = ref([])
+import { selectedRoomIds, saveProgress } from './useCleaningProgress'
 
 function toggleRoom(roomId) {
-  if (selectedRooms.value.includes(roomId)) {
-    selectedRooms.value = selectedRooms.value.filter((id) => id !== roomId)
+  if (selectedRoomIds.value.includes(roomId)) {
+    selectedRoomIds.value = selectedRoomIds.value.filter((id) => id !== roomId)
   } else {
-    selectedRooms.value.push(roomId)
+    selectedRoomIds.value = [...selectedRoomIds.value, roomId]
   }
+
+  saveProgress().catch((error) => {
+    console.error('Could not save selected rooms:', error)
+  })
 }
 
 function reset() {
-  selectedRooms.value = []
+  selectedRoomIds.value = []
 }
 
 export function useRoomSelection() {
-  return { selectedRooms, toggleRoom, reset }
+  return {
+    selectedRooms: selectedRoomIds,
+    toggleRoom,
+    reset,
+  }
 }

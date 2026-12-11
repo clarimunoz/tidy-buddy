@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import { loadProgress, clearProgress } from '@/composables/useCleaningProgress'
 
 import HomePage from '@/views/HomePage.vue'
 
@@ -32,6 +33,25 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+})
+
+router.beforeEach(async (to) => {
+  if (to.name === 'home') return true
+
+  const token = localStorage.getItem('tidyBuddyAccessToken')
+
+  if (!token) {
+    clearProgress()
+    return { name: 'home' }
+  }
+
+  try {
+    await loadProgress()
+    return true
+  } catch (error) {
+    console.error('Could not load saved progress:', error)
+    return { name: 'home' }
+  }
 })
 
 export default router
