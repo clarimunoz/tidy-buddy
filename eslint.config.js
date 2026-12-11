@@ -16,4 +16,14 @@ export default [
   js.configs.recommended,
   ...pluginVue.configs['flat/recommended'],
   eslintConfigPrettier,
+
+  {
+    name: 'app/browser-globals',
+    files: ['src/**/*.{js,mjs,jsx,vue}'],
+    languageOptions: {
+      globals: {
+        fetch: 'readonly',
+      },
+    },
+  },
 ]
